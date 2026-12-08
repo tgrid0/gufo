@@ -75,9 +75,9 @@ an `input_audio` part to embed sound.
 | Per item | 32 megapixels, 32,768 px per side | 30 s, 8 channels, 8–192 kHz | 300 s, 4,096 frames, 4 megapixels per frame |
 | Per request | 32 images | 32 clips | 32 clips, 64 sampled frames |
 
-All media in a request share 20 MiB and 15 seconds of downloading, and their
-tokens count toward the 8,192-token limit. Truncation never cuts a media item
-in half.
+All media in a request share 64 MiB of encoded data (20 MiB per item) and 15
+seconds of downloading, and their tokens count toward the 8,192-token limit.
+Truncation never cuts a media item in half.
 
 An image takes up to 280 tokens by default. `"mm_processor_kwargs":
 {"max_soft_tokens": N}` with N of 70, 140, 280, 560 or 1120 trades detail for
