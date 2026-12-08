@@ -28,9 +28,9 @@ This is the request form used by Frigate 0.19's development client. Frigate
 also serves; see [Embeddings](../../../server.md#embeddings).
 
 Images may be PNG, JPEG, or WebP, supplied as base64 data URLs or public HTTPS
-URLs. Shared [image read limits](../../../server.md#embeddings) apply: at most 20 MiB
-of encoded images across a request, 32 megapixels per decoded image, and a
-15-second read budget. Embedding images additionally have a 32,768-pixel side
+URLs. Shared [image read limits](../../../server.md#embeddings) apply: 64 MiB of
+encoded images across a request and 20 MiB per image, 32 megapixels per decoded
+image, and a 15-second read budget. Embedding images additionally have a 32,768-pixel side
 limit and a maximum of 32 images per request. The HTTP request-body limit also
 applies to base64. Private destinations and local files are refused.
 

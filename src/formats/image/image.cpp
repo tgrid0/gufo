@@ -372,7 +372,10 @@ std::vector<std::uint8_t> FetchMediaUrl(std::string_view url,
   request.connect_timeout_ms =
       static_cast<std::uint64_t>(std::min<std::int64_t>(5000, remaining_ms));
   request.total_timeout_ms = static_cast<std::uint64_t>(remaining_ms);
-  request.max_body_bytes = budget.remaining_bytes;
+  // One download can never exceed what a single image may be, even though the
+  // request budget still allows further images.
+  request.max_body_bytes = static_cast<std::uint64_t>(
+      std::min(budget.remaining_bytes, kMaxEncodedImageBytes));
   // A proxy would hide the destination address from the filter.
   request.flags = GUFO_HTTP_DIRECT | GUFO_HTTP_HTTPS_ONLY;
   request.max_redirects = 3;
